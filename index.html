@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Housing.com Communication Governance System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #7627C2;
+  --purple-light: #F3EEFF;
+  --purple-mid: #9B4DE0;
+  --bg: #FAFAFA;
+  --sidebar-bg: #F4F4F4;
+  --border: #E5E5E5;
+  --dark: #111111;
+  --mid: #555555;
+  --light: #888888;
+  --code-bg: #1C1C1C;
+  --code-text: #E8E8E8;
+  --green: #16A34A;
+  --red: #DC2626;
+  --amber: #D97706;
+  --tag-bg: #EFEFEF;
+  --sidebar-width: 260px;
+  --header-height: 52px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+  color: var(--dark);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  height: var(--header-height);
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 12px;
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.topbar-logo {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--purple);
+  letter-spacing: -0.3px;
+}
+
+.topbar-sep { color: var(--border); font-size: 18px; }
+
+.topbar-title {
+  font-size: 13px;
+  color: var(--mid);
+  font-weight: 400;
+}
+
+.topbar-badge {
+  margin-left: auto;
+  background: #DCFCE7;
+  color: #166534;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ── LAYOUT ── */
+.layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  flex-shrink: 0;
+  padding: 16px 0;
+}
+
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--light);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 16px 8px;
+  margin-top: 12px;
+}
+
+.sidebar-section-label:first-child { margin-top: 0; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 0.1s;
+  border-left: 2px solid transparent;
+  font-size: 13px;
+  color: var(--mid);
+  font-weight: 400;
+  text-decoration: none;
+  position: relative;
+}
+
+.nav-item:hover { background: rgba(118,39,194,0.05); color: var(--dark); }
+
+.nav-item.active {
+  background: rgba(118,39,194,0.08);
+  border-left-color: var(--purple);
+  color: var(--purple);
+  font-weight: 500;
+}
+
+.nav-icon {
+  font-size: 14px;
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.nav-item .nav-tag {
+  margin-left: auto;
+  font-size: 10px;
+  background: var(--tag-bg);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--light);
+}
+
+.nav-item.active .nav-tag {
+  background: rgba(118,39,194,0.12);
+  color: var(--purple);
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 10px 16px;
+}
+
+/* ── MAIN CONTENT ── */
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.page-header {
+  padding: 40px 56px 24px;
+  border-bottom: 1px solid var(--border);
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.page-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--purple);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: 'IBM Plex Mono', monospace;
+  margin-bottom: 8px;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--dark);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.page-desc {
+  font-size: 14px;
+  color: var(--mid);
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+.page-meta {
+  display: flex;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.meta-chip {
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--light);
+  background: var(--tag-bg);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.page-body { padding: 32px 56px 64px; }
+
+/* ── CONTENT ELEMENTS ── */
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dark);
+  margin: 36px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: -0.2px;
+}
+
+h2:first-child { margin-top: 0; }
+
+h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+  margin: 24px 0 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--purple);
+}
+
+p {
+  font-size: 14px;
+  color: var(--mid);
+  line-height: 1.75;
+  margin-bottom: 14px;
+  max-width: 680px;
+}
+
+/* ── RULE CARD ── */
+.rule-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.rule-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--purple);
+  border-radius: 8px 0 0 8px;
+}
+
+.rule-card.green::before { background: var(--green); }
+.rule-card.amber::before { background: var(--amber); }
+.rule-card.red::before { background: var(--red); }
+
+.rule-card-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dark);
+  font-family: 'IBM Plex Mono', monospace;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rule-card-body {
+  font-size: 13px;
+  color: var(--mid);
+  line-height: 1.65;
+}
+
+/* ── CODE BLOCK ── */
+.code-block {
+  background: var(--code-bg);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 14px 0 20px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--code-text);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.code-block .cm { color: #6B9467; }
+.code-block .kw { color: #C792EA; }
+.code-block .st { color: #C3E88D; }
+.code-block .nu { color: #F78C6C; }
+.code-block .hl { color: #FFCB6B; font-weight: 500; }
+.code-block .dim { color: #555; }
+
+/* ── INTENT GRID ── */
+.intent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 0 24px;
+}
+
+.intent-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.intent-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.intent-card.assistive::after { background: #3B82F6; }
+.intent-card.reminder::after { background: #8B5CF6; }
+.intent-card.transactional::after { background: var(--green); }
+.intent-card.promotional::after { background: var(--amber); }
+.intent-card.upsell::after { background: #F59E0B; }
+.intent-card.support::after { background: #14B8A6; }
+
+.intent-name {
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.intent-card.assistive .intent-name { color: #3B82F6; }
+.intent-card.reminder .intent-name { color: #8B5CF6; }
+.intent-card.transactional .intent-name { color: var(--green); }
+.intent-card.promotional .intent-name { color: var(--amber); }
+.intent-card.upsell .intent-name { color: #F59E0B; }
+.intent-card.support .intent-name { color: #14B8A6; }
+
+.intent-def {
+  font-size: 12px;
+  color: var(--mid);
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+
+.intent-rule {
+  font-size: 11px;
+  color: var(--dark);
+  font-family: 'IBM Plex Mono', monospace;
+  background: var(--tag-bg);
+  padding: 5px 8px;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+
+/* ── CHANNEL TABLE ── */
+.channel-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  font-size: 12px;
+}
+
+.channel-table th {
+  text-align: left;
+  padding: 8px 12px;
+  background: var(--dark);
+  color: white;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.channel-table th:first-child { border-radius: 6px 0 0 6px; }
+.channel-table th:last-child { border-radius: 0 6px 6px 0; }
+
+.channel-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--mid);
+  line-height: 1.5;
+}
+
+.channel-table tr:hover td { background: var(--tag-bg); }
+
+.channel-table td:first-child {
+  font-weight: 600;
+  color: var(--dark);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.badge.primary { background: #EDE9FE; color: #5B21B6; }
+.badge.fallback { background: #FEF3C7; color: #92400E; }
+.badge.suppressed { background: #FEE2E2; color: #991B1B; }
+
+/* ── SUPPRESSION RULE ── */
+.suppression-list { margin: 12px 0 24px; }
+
+.suppression-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+
+.suppression-item:last-child { border-bottom: none; }
+
+.suppression-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--purple);
+  background: var(--purple-light);
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.suppression-content .suppression-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.suppression-content .suppression-body {
+  font-size: 12px;
+  color: var(--mid);
+  line-height: 1.6;
+}
+
+/* ── FREQUENCY TABLE ── */
+.freq-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  font-size: 12px;
+}
+
+.freq-table th {
+  text-align: left;
+  padding: 8px 12px;
+  background: var(--dark);
+  color: white;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.freq-table th:first-child { border-radius: 6px 0 0 6px; }
+.freq-table th:last-child { border-radius: 0 6px 6px 0; }
+
+.freq-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--mid);
+  vertical-align: top;
+}
+
+.freq-table td:first-child {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  color: var(--dark);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.freq-table .cap-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  color: var(--purple);
+}
+
+/* ── TONE SPECTRUM ── */
+.tone-spectrum {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 16px 0 24px;
+}
+
+.spectrum-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 14px 0 8px;
+  position: relative;
+}
+
+.spectrum-point {
+  flex: 1;
+  text-align: center;
+  padding: 8px 4px;
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  color: var(--dark);
+  position: relative;
+}
+
+.spectrum-point::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--purple);
+  margin: 0 auto 6px;
+}
+
+.spectrum-line {
+  height: 1px;
+  background: linear-gradient(90deg, #3B82F6, #8B5CF6, var(--amber), #F59E0B, var(--green), #14B8A6);
+  margin-bottom: 8px;
+}
+
+.spectrum-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--light);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ── OVERVIEW PAGE ── */
+.overview-hero {
+  background: linear-gradient(135deg, #1C1C1C 0%, #2D1F42 100%);
+  padding: 48px 56px;
+  color: white;
+}
+
+.overview-hero-label {
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.overview-hero-title {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  max-width: 560px;
+}
+
+.overview-hero-title span { color: #C4A0FF; }
+
+.overview-hero-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+.overview-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin-top: 36px;
+}
+
+.stat-item {
+  padding: 20px 24px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.stat-item:last-child { border-right: none; }
+
+.stat-num {
+  font-size: 28px;
+  font-weight: 600;
+  color: #C4A0FF;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.4;
+}
+
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.file-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+.file-card:hover {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 1px var(--purple);
+}
+
+.file-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--purple);
+}
+
+.file-card-name {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.file-card-desc {
+  font-size: 12px;
+  color: var(--mid);
+  line-height: 1.55;
+}
+
+.file-card-deps {
+  margin-top: 12px;
+  font-size: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--light);
+}
+
+.reading-order {
+  background: var(--code-bg);
+  border-radius: 8px;
+  padding: 20px 24px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--code-text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.reading-order .arrow { color: #555; }
+.reading-order .file { color: #C792EA; }
+.reading-order .note { color: #6B9467; font-size: 11px; margin-left: 4px; }
+
+.principle-box {
+  background: linear-gradient(135deg, var(--purple) 0%, #9B4DE0 100%);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin: 24px 0;
+  color: white;
+}
+
+.principle-box-label {
+  font-size: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 10px;
+}
+
+.principle-box-text {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* ── TOGGLE BUTTON ── */
+.sidebar-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+.sidebar-toggle:hover { background: var(--tag-bg); }
+.sidebar-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--mid);
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+
+/* ── SIDEBAR COLLAPSED STATE ── */
+.layout.sidebar-collapsed .sidebar {
+  width: 0;
+  overflow: hidden;
+  border-right: none;
+}
+
+.layout.sidebar-collapsed .page-header,
+.layout.sidebar-collapsed .page-body,
+.layout.sidebar-collapsed .overview-hero,
+.layout.sidebar-collapsed .page-body > * {
+  transition: none;
+}
+
+/* ── MOBILE OVERLAY ── */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 200;
+  backdrop-filter: blur(2px);
+}
+
+.sidebar-overlay.active { display: block; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  :root { --sidebar-width: 280px; }
+
+  .sidebar {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    bottom: 0;
+    z-index: 300;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.12);
+  }
+
+  .layout.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  /* On mobile sidebar is overlay — never affects layout */
+  .layout.sidebar-collapsed .sidebar {
+    width: var(--sidebar-width);
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+  }
+
+  .topbar-title { display: none; }
+  .topbar-badge { font-size: 10px; padding: 2px 8px; }
+
+  .page-header { padding: 24px 20px 16px; }
+  .page-body { padding: 20px 20px 48px; }
+  .overview-hero { padding: 28px 20px; }
+  .overview-stats { grid-template-columns: repeat(2,1fr); }
+  .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .stat-item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.08); }
+  .stat-item:last-child, .stat-item:nth-last-child(2):nth-child(odd) { border-bottom: none; }
+
+  .file-grid { grid-template-columns: 1fr; }
+  .intent-grid { grid-template-columns: 1fr; }
+
+  .page-title { font-size: 20px; }
+  .overview-hero-title { font-size: 24px; }
+
+  .code-block { font-size: 11px; padding: 14px 16px; overflow-x: auto; }
+
+  .reading-order { flex-direction: column; gap: 4px; }
+  .reading-order .arrow { display: none; }
+}
+
+@media (min-width: 769px) {
+  .sidebar {
+    transition: width 0.25s ease;
+    overflow: hidden;
+  }
+  .layout.sidebar-collapsed .sidebar { width: 0; border-right: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="topbar-logo">⌂ housing.com</div>
+  <div class="topbar-sep">/</div>
+  <div class="topbar-title">Communication Governance System</div>
+  <div class="topbar-badge">● Under Implementation</div>
+</div>
+
+<!-- MOBILE OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="layout" id="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-section-label">Overview</div>
+  <a class="nav-item active" onclick="show('overview')" href="#">
+    <span class="nav-icon">◈</span> System Overview
+  </a>
+
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section-label">Governance Files</div>
+
+  <a class="nav-item" onclick="show('skill')" href="#">
+    <span class="nav-icon">◎</span> SKILL.md
+    <span class="nav-tag">master</span>
+  </a>
+  <a class="nav-item" onclick="show('intent')" href="#">
+    <span class="nav-icon">◐</span> intent.md
+    <span class="nav-tag">v1.0</span>
+  </a>
+  <a class="nav-item" onclick="show('tone')" href="#">
+    <span class="nav-icon">◑</span> tone.md
+    <span class="nav-tag">v1.1</span>
+  </a>
+  <a class="nav-item" onclick="show('frequency')" href="#">
+    <span class="nav-icon">◒</span> frequency.md
+    <span class="nav-tag">v1.0</span>
+  </a>
+  <a class="nav-item" onclick="show('channels')" href="#">
+    <span class="nav-icon">◓</span> channels.md
+    <span class="nav-tag">v1.0</span>
+  </a>
+
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section-label">References</div>
+  <a class="nav-item" onclick="show('examples')" href="#">
+    <span class="nav-icon">○</span> examples.md
+    <span class="nav-tag">draft</span>
+  </a>
+
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section-label">Project</div>
+  <a class="nav-item" href="#">
+    <span class="nav-icon">◇</span> M.Des — DTU 2026
+  </a>
+  <a class="nav-item" href="#">
+    <span class="nav-icon">◇</span> Housing.com Industry Sponsor
+  </a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- ══ OVERVIEW PAGE ══ -->
+  <div class="page active" id="page-overview">
+    <div class="overview-hero">
+      <div class="overview-hero-label">Output 02 · Communication Governance System</div>
+      <div class="overview-hero-title">Four governance layers.<br><span>One coordinated voice.</span></div>
+      <div class="overview-hero-desc">A framework governing how Housing.com speaks to buyers — defining intent before copy, channel before send, and frequency before everything.</div>
+      <div class="overview-stats">
+        <div class="stat-item">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Intent types defined</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Channels governed</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">7</div>
+          <div class="stat-label">Suppression rules</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Reference files</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="principle-box">
+        <div class="principle-box-label">Core Principle</div>
+        <div class="principle-box-text">The default state is silence. A channel fires only when there is a documented reason — classified intent, appropriate timing, no active suppression.</div>
+      </div>
+
+      <h2>File System</h2>
+      <p>This system is structured as a master file with four reference files. Each file governs one layer of the communication pipeline. Read in the order below before generating any copy.</p>
+
+      <div class="reading-order">
+        <span class="file">intent.md</span>
+        <span class="arrow">→</span>
+        <span class="file">frequency.md</span>
+        <span class="arrow">→</span>
+        <span class="file">channels.md</span>
+        <span class="arrow">→</span>
+        <span class="file">tone.md</span>
+        <span class="arrow">→</span>
+        <span style="color:#FFCB6B">write copy</span>
+      </div>
+
+      <div class="file-grid">
+        <div class="file-card" onclick="show('skill')">
+          <div class="file-card-name">SKILL.md — Master File</div>
+          <div class="file-card-desc">Pre-flight confirmation, brand voice baseline, property personalisation tokens, casing rules, output format. The entry point for all copy generation.</div>
+          <div class="file-card-deps">Refs: intent.md · tone.md · frequency.md · channels.md</div>
+        </div>
+        <div class="file-card" onclick="show('intent')">
+          <div class="file-card-name">intent.md — Classification Layer</div>
+          <div class="file-card-desc">6 intent types with trigger mapping, cascade sequences, and suppression rules. Intent is derived — never assumed.</div>
+          <div class="file-card-deps">Read first, always</div>
+        </div>
+        <div class="file-card" onclick="show('tone')">
+          <div class="file-card-name">tone.md — Voice Layer</div>
+          <div class="file-card-desc">Tonal modifiers per intent type, aspiration guidance (grounded vs hollow), CTA rules by channel.</div>
+          <div class="file-card-deps">Read after intent is classified</div>
+        </div>
+        <div class="file-card" onclick="show('frequency')">
+          <div class="file-card-name">frequency.md — Suppression Layer</div>
+          <div class="file-card-desc">Per-channel frequency caps, 7 suppression rules, pre-send checklist, worked Rajeev example.</div>
+          <div class="file-card-deps">Read before copy is generated</div>
+        </div>
+        <div class="file-card" onclick="show('channels')">
+          <div class="file-card-name">channels.md — Precedence Layer</div>
+          <div class="file-card-desc">Channel trust hierarchy, primary/fallback/suppressed logic per intent, trigger-to-channel matrix.</div>
+          <div class="file-card-deps">Read after frequency is confirmed</div>
+        </div>
+        <div class="file-card" style="opacity:0.5; cursor:default;">
+          <div class="file-card-name">examples.md — Reference Copy</div>
+          <div class="file-card-desc">Approved copy examples by trigger + channel. To be populated after Phase 1 implementation data is available.</div>
+          <div class="file-card-deps">In development</div>
+        </div>
+      </div>
+
+      <h2>The Problem This Solves</h2>
+      <p>Housing.com had 7 buyer-side communication channels operating with no shared logic. A buyer who dropped off a property detail page could receive 4 messages across 4 channels in 6 hours — none of which acknowledged what they were doing. This governance system inverts that: classify intent first, assign channel second, generate copy third.</p>
+
+      <div class="code-block"><span class="cm">// Before governance</span>
+<span class="dim">User drops off PDP → 4 messages in 6hrs → 0 relevant</span>
+
+<span class="cm">// After governance</span>
+Intent: <span class="hl">ASSISTIVE</span>
+Channel: <span class="st">Push</span> (primary) → <span class="st">WhatsApp</span> (fallback)
+Message: <span class="st">"Need help comparing the 2 properties you viewed in Saket?"</span>
+Result: <span class="nu">1 message · right intent · right time</span></div>
+    </div>
+  </div>
+
+  <!-- ══ SKILL.MD PAGE ══ -->
+  <div class="page" id="page-skill">
+    <div class="page-header">
+      <div class="page-eyebrow">Master File</div>
+      <div class="page-title">SKILL.md</div>
+      <div class="page-desc">The entry point for all copy generation. Defines the pre-flight process, brand voice, personalisation rules, and output format. References all other files.</div>
+      <div class="page-meta">
+        <span class="meta-chip">v2.0 — 2025</span>
+        <span class="meta-chip">Owner: UX / Product</span>
+        <span class="meta-chip">Status: Active</span>
+      </div>
+    </div>
+    <div class="page-body">
+
+      <h2>Pre-Flight — Phase 1: User Confirmation</h2>
+      <p>Do not generate a single word of copy until Phase 1 is confirmed. Ask in one message:</p>
+      <div class="code-block"><span class="hl">What should I write this for?</span>
+
+<span class="kw">Channel</span>      Push / In-app / WhatsApp / SMS / Email
+<span class="kw">User type</span>    Buyer / Renter
+<span class="kw">Trigger</span>      1. SRP drop-off        6. Inactivity 7/14/30d
+             2. PDP drop-off        7. Price drop
+             3. Shortlist / Save    8. New project launch
+             4. CRF open (active)   9. Owner responded
+             5. CRF submitted      10. Site visit scheduled</div>
+
+      <h2>Pre-Flight — Phase 2: Governance Verification</h2>
+      <p>Run silently after Phase 1. Surface flags only if a check fails.</p>
+
+      <div class="rule-card">
+        <div class="rule-card-title">Check 1 — Intent Classification</div>
+        <div class="rule-card-body">Derive intent type from trigger + time elapsed. Reference intent.md. Never ask — always derive. If ambiguous → default to PROMOTIONAL and flag.</div>
+      </div>
+      <div class="rule-card amber">
+        <div class="rule-card-title">Check 2 — Frequency Verification</div>
+        <div class="rule-card-body">Has the user received any message in the last 4 hours? Apply suppression rules from frequency.md. If violated → surface flag, do not generate copy.</div>
+      </div>
+      <div class="rule-card amber">
+        <div class="rule-card-title">Check 3 — Channel Assignment</div>
+        <div class="rule-card-body">Does the requested channel match the permitted channels for this intent? Reference channels.md. If mismatch → surface governance flag before writing.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-card-title">Check 4 — Aspiration Level</div>
+        <div class="rule-card-body">Is aspiration appropriate for this intent type? Reference tone.md. Flag internally — only surface if copy seems misplaced after generation.</div>
+      </div>
+
+      <h2>Brand Voice — Baseline</h2>
+      <div class="code-block"><span class="hl">TRUSTWORTHY</span>  <span class="cm">Speak with confidence. Never hype. Face-to-face test.</span>
+<span class="hl">SIMPLE</span>       <span class="cm">Plain language. Smart friend, not brand manager.</span>
+<span class="hl">HUMAN</span>        <span class="cm">Warm, direct. Significant life decision — write accordingly.</span>
+<span class="hl">CONCISE</span>      <span class="cm">Every word earns its place.</span></div>
+
+      <h2>Property Personalisation Tokens</h2>
+      <div class="channel-table" style="margin-top:12px">
+        <table style="width:100%; border-collapse:collapse;">
+          <tr>
+            <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px; border-radius:6px 0 0 6px;">Priority</th>
+            <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px;">Token</th>
+            <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px; border-radius:0 6px 6px 0;">Example</th>
+          </tr>
+          <tr>
+            <td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7627C2; font-weight:600;">1 — Best</td>
+            <td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-size:11px;">{{property_name}} or {{building_name}}</td>
+            <td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-size:12px; color:#555;">"the Lodha Altus you saved"</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7627C2; font-weight:600;">2</td>
+            <td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-size:11px;">{{bhk}} + {{locality}}</td>
+            <td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-size:12px; color:#555;">"the 3 BHK in Bandra West"</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 12px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#888; font-weight:600;">3 — Minimum</td>
+            <td style="padding:10px 12px; font-family:'IBM Plex Mono',monospace; font-size:11px;">{{locality}} alone</td>
+            <td style="padding:10px 12px; font-size:12px; color:#555;">"the property in Bandra"</td>
+          </tr>
+        </table>
+      </div>
+
+      <h2>Output Format</h2>
+      <div class="code-block"><span class="hl">GOAL:</span>         [Intent] → [Business goal] → [Metric]
+<span class="hl">CHANNEL:</span>      [Channel]
+<span class="hl">USER TYPE:</span>    [Buyer / Renter]
+<span class="hl">TRIGGER:</span>      [Event]
+<span class="hl">INTENT TYPE:</span>  [Derived from intent.md]
+<span class="hl">GOVERNANCE:</span>   [Flags or deviations]
+
+──────────────────────────────────
+<span class="kw">VARIANT A</span>
+[Copy — channel format, casing rules, tone.md]
+
+──────────────────────────────────
+<span class="kw">VARIANT B</span>
+[Copy — different angle, same governance]
+
+──────────────────────────────────
+<span class="st">TOKENS USED:</span>    [List + fallbacks]
+<span class="st">GOVERNANCE:</span>     [Flags or "No governance flags."]</div>
+    </div>
+  </div>
+
+  <!-- ══ INTENT PAGE ══ -->
+  <div class="page" id="page-intent">
+    <div class="page-header">
+      <div class="page-eyebrow">Layer 2 · Logic</div>
+      <div class="page-title">intent.md</div>
+      <div class="page-desc">Intent classification sits between event triggers and copy generation. It determines what kind of message to send before anyone decides what to say or which channel to use.</div>
+      <div class="page-meta">
+        <span class="meta-chip">v1.0 — 2025</span>
+        <span class="meta-chip">Buyer side only</span>
+        <span class="meta-chip">Read first, always</span>
+      </div>
+    </div>
+    <div class="page-body">
+
+      <div class="principle-box">
+        <div class="principle-box-label">The Rule</div>
+        <div class="principle-box-text">Never write copy or assign a channel without first classifying intent. Intent type is derived from trigger + time elapsed. Never ask — always derive.</div>
+      </div>
+
+      <h2>The 6 Intent Types</h2>
+      <div class="intent-grid">
+        <div class="intent-card assistive">
+          <div class="intent-name">Assistive</div>
+          <div class="intent-def">Platform helps user complete a decision already started. References the specific action.</div>
+          <div class="intent-rule">PDP drop-off T+0<br>Shortlist / Save T+0<br>CRF open (active)</div>
+        </div>
+        <div class="intent-card reminder">
+          <div class="intent-name">Reminder</div>
+          <div class="intent-def">Prompts return to something started. Time has elapsed. Never "you haven't responded."</div>
+          <div class="intent-rule">PDP + 4hrs no response<br>Shortlist + 24hrs<br>Inactivity 7 days</div>
+        </div>
+        <div class="intent-card transactional">
+          <div class="intent-name">Transactional</div>
+          <div class="intent-def">Confirms or updates a user action. No persuasion. No upsell. Information only.</div>
+          <div class="intent-rule">CRF submitted<br>Owner responded<br>Status change</div>
+        </div>
+        <div class="intent-card promotional">
+          <div class="intent-name">Promotional</div>
+          <div class="intent-def">Introduces new inventory or options. For high-intent users — delayed minimum 24hrs.</div>
+          <div class="intent-rule">SRP drop-off (immediate)<br>Inactivity 14/30 days<br>New project launch</div>
+        </div>
+        <div class="intent-card upsell">
+          <div class="intent-name">Upsell</div>
+          <div class="intent-def">Moves user toward paid product. Only after 3+ engagements and 7+ days. Never first touchpoint.</div>
+          <div class="intent-rule">3+ CRF submissions<br>3+ PDP views same property<br>High-value search</div>
+        </div>
+        <div class="intent-card support">
+          <div class="intent-name">Support</div>
+          <div class="intent-def">Resolves issue or query. Zero marketing language. Never mixed with other intent types.</div>
+          <div class="intent-rule">User complaint<br>Listing removed<br>Verification failure</div>
+        </div>
+      </div>
+
+      <h2>Cascade Sequences</h2>
+      <h3>// High-intent user (PDP drop-off / Shortlist / CRF)</h3>
+      <div class="code-block">T+0       → <span class="hl">ASSISTIVE</span>
+T+4hrs    → <span class="kw">REMINDER</span>     <span class="cm">(if no response)</span>
+T+24hrs   → <span class="st">PROMOTIONAL</span>  <span class="cm">(framed as "similar properties", not "explore deals")</span>
+T+7days   → <span class="dim">LAPSED rules apply</span></div>
+
+      <h3>// Low-intent user (SRP drop-off)</h3>
+      <div class="code-block">T+0       → <span class="st">PROMOTIONAL</span>  <span class="cm">(immediate — user is exploring, not deciding)</span>
+T+7days   → <span class="dim">LAPSED rules apply</span></div>
+
+      <h3>// Transactional event</h3>
+      <div class="code-block">T+0       → <span class="hl">TRANSACTIONAL</span>  <span class="cm">(confirmation — immediate)</span>
+T+30min   → <span class="hl">ASSISTIVE</span>      <span class="cm">(next step — site visit, similar properties)</span>
+T+24hrs   → <span class="kw">REMINDER</span>       <span class="cm">(if no action on assistive)</span></div>
+
+      <h2>Suppression Rules</h2>
+      <div class="suppression-list">
+        <div class="suppression-item">
+          <div class="suppression-num">1</div>
+          <div class="suppression-content">
+            <div class="suppression-title">No Same-Intent Repeat</div>
+            <div class="suppression-body">An intent type cannot fire twice on the same trigger within the same sequence window. One ASSISTIVE per trigger. One REMINDER per trigger.</div>
+          </div>
+        </div>
+        <div class="suppression-item">
+          <div class="suppression-num">2</div>
+          <div class="suppression-content">
+            <div class="suppression-title">Promotional Suppression Window</div>
+            <div class="suppression-body">Do not fire PROMOTIONAL if ASSISTIVE, REMINDER, or TRANSACTIONAL was sent in the last 4 hours on any channel.</div>
+          </div>
+        </div>
+        <div class="suppression-item">
+          <div class="suppression-num">3</div>
+          <div class="suppression-content">
+            <div class="suppression-title">Support Isolation</div>
+            <div class="suppression-body">Do not fire any other intent type within 1 hour of a SUPPORT message on any channel.</div>
+          </div>
+        </div>
+        <div class="suppression-item">
+          <div class="suppression-num">4</div>
+          <div class="suppression-content">
+            <div class="suppression-title">Upsell Minimum Threshold</div>
+            <div class="suppression-body">Do not fire UPSELL until minimum 3 meaningful engagements logged and minimum 7 days since first session.</div>
+          </div>
+        </div>
+        <div class="suppression-item">
+          <div class="suppression-num">5</div>
+          <div class="suppression-content">
+            <div class="suppression-title">Cross-Channel Deduplication</div>
+            <div class="suppression-body">If ASSISTIVE fired on Push, do not fire same intent on WhatsApp within 2 hours. Deduplication windows: Assistive 2h · Reminder 4h · Promotional 6h · Upsell 24h.</div>
+          </div>
+        </div>
+        <div class="suppression-item">
+          <div class="suppression-num">6</div>
+          <div class="suppression-content">
+            <div class="suppression-title">Inactivity Reset</div>
+            <div class="suppression-body">If user re-engages after inactivity, reset the sequence entirely. Re-classify from T+0 based on the new event trigger.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TONE PAGE ══ -->
+  <div class="page" id="page-tone">
+    <div class="page-header">
+      <div class="page-eyebrow">Layer 1 · Surface</div>
+      <div class="page-title">tone.md</div>
+      <div class="page-desc">Tonal modifiers per intent type. Brand voice sets the floor. Intent type sets the ceiling. Aspiration guidance and CTA rules per channel.</div>
+      <div class="page-meta">
+        <span class="meta-chip">v1.1 — 2025</span>
+        <span class="meta-chip">Read after intent is classified</span>
+      </div>
+    </div>
+    <div class="page-body">
+
+      <h2>The Tone Spectrum</h2>
+      <div class="tone-spectrum">
+        <div style="font-size:12px; color:var(--mid); margin-bottom:14px;">Emotional register — most personal to most neutral</div>
+        <div class="spectrum-line"></div>
+        <div class="spectrum-track">
+          <div class="spectrum-point" style="color:#3B82F6;">ASSISTIVE</div>
+          <div class="spectrum-point" style="color:#8B5CF6;">REMINDER</div>
+          <div class="spectrum-point" style="color:var(--amber);">PROMOTIONAL</div>
+          <div class="spectrum-point" style="color:#F59E0B;">UPSELL</div>
+          <div class="spectrum-point" style="color:var(--green);">TRANSACTIONAL</div>
+          <div class="spectrum-point" style="color:#14B8A6;">SUPPORT</div>
+        </div>
+        <div class="spectrum-labels">
+          <span>Most personal · Warmest</span>
+          <span>Neutral · Empathetic · No marketing</span>
+        </div>
+      </div>
+
+      <h2>On Aspiration</h2>
+      <p>Buying a home is one of the most emotionally significant decisions in a person's life. Aspiration is part of the brand — but it must be earned, specific, and contextual.</p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0 24px;">
+        <div class="rule-card green">
+          <div class="rule-card-title">✓ Grounded Aspiration</div>
+          <div class="rule-card-body">"A 3 BHK in Bandra you'll actually want to visit."<br><br>Appropriate for: Promotional · Upsell · New project launches</div>
+        </div>
+        <div class="rule-card red">
+          <div class="rule-card-title">✗ Hollow Aspiration</div>
+          <div class="rule-card-body">"Your dream home awaits."<br>"Find your perfect match."<br><br>Never acceptable anywhere.</div>
+        </div>
+      </div>
+
+      <h2>CTA Rules by Channel</h2>
+      <table style="width:100%; border-collapse:collapse; margin:12px 0 24px; font-size:12px;">
+        <tr>
+          <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px; border-radius:6px 0 0 6px;">Channel</th>
+          <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px;">CTAs Allowed</th>
+          <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px; border-radius:0 6px 6px 0;">Rule</th>
+        </tr>
+        <tr><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px;">Push</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; color:#555;">1 only</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; color:#555;">No exceptions. Format supports no hierarchy.</td></tr>
+        <tr><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px;">SMS</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; color:#555;">1 only</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; color:#555;">Character limits make 2 CTAs impractical.</td></tr>
+        <tr><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px;">WhatsApp</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; color:#555;">1 primary + 1 optional</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; color:#555;">Secondary must be lower commitment, different action category.</td></tr>
+        <tr><td style="padding:10px 12px; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px;">Email</td><td style="padding:10px 12px; color:#555;">1 button + 1 text link</td><td style="padding:10px 12px; color:#555;">Secondary is text link only — never a second button.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ FREQUENCY PAGE ══ -->
+  <div class="page" id="page-frequency">
+    <div class="page-header">
+      <div class="page-eyebrow">Layer 3 · Rules</div>
+      <div class="page-title">frequency.md</div>
+      <div class="page-desc">Per-channel frequency caps, 7 suppression rules, and the pre-send checklist. The best-written message sent at the wrong time is still a governance violation.</div>
+      <div class="page-meta">
+        <span class="meta-chip">v1.0 — 2025</span>
+        <span class="meta-chip">Read before any copy is generated</span>
+      </div>
+    </div>
+    <div class="page-body">
+
+      <h2>Per-Channel Frequency Caps</h2>
+      <p>Hard caps — not guidelines. Transactional messages are exempt from daily caps but still count toward weekly.</p>
+
+      <table class="freq-table">
+        <tr>
+          <th>Channel</th>
+          <th>Daily Cap</th>
+          <th>Weekly Cap</th>
+          <th>Key Note</th>
+        </tr>
+        <tr>
+          <td>Push</td>
+          <td><span class="cap-num">2</span> / day</td>
+          <td><span class="cap-num">5</span> / week</td>
+          <td style="color:#555; font-size:12px;">Transactional push exempt if owner response received</td>
+        </tr>
+        <tr>
+          <td>In-App</td>
+          <td><span class="cap-num">3</span> / day</td>
+          <td>—</td>
+          <td style="color:#555; font-size:12px;">Max 1 per session. Session-bound only.</td>
+        </tr>
+        <tr>
+          <td>WhatsApp</td>
+          <td><span class="cap-num">1</span> / day</td>
+          <td><span class="cap-num">3</span> / week</td>
+          <td style="color:#555; font-size:12px;">Highest trust channel. Transactional exempt.</td>
+        </tr>
+        <tr>
+          <td>SMS</td>
+          <td><span class="cap-num">1</span> / day</td>
+          <td><span class="cap-num">3</span> / week</td>
+          <td style="color:#555; font-size:12px;">OTPs and system-critical SMS exempt.</td>
+        </tr>
+        <tr>
+          <td>Email</td>
+          <td><span class="cap-num">1</span> / day</td>
+          <td><span class="cap-num">3</span> / week</td>
+          <td style="color:#555; font-size:12px;">Promotional email: max 2 per week only.</td>
+        </tr>
+      </table>
+
+      <h2>7 Suppression Rules</h2>
+      <div class="suppression-list">
+        <div class="suppression-item"><div class="suppression-num">1</div><div class="suppression-content"><div class="suppression-title">Promotional Suppression Window</div><div class="suppression-body">Do not fire PROMOTIONAL if ASSISTIVE, REMINDER, or TRANSACTIONAL was sent in the last 4 hours on any channel.</div></div></div>
+        <div class="suppression-item"><div class="suppression-num">2</div><div class="suppression-content"><div class="suppression-title">Support Isolation Window</div><div class="suppression-body">Do not fire any other intent type within 1 hour of a SUPPORT message. No commercial content within support messages.</div></div></div>
+        <div class="suppression-item"><div class="suppression-num">3</div><div class="suppression-content"><div class="suppression-title">Same-Intent Repeat Suppression</div><div class="suppression-body">The same intent type cannot fire twice on the same trigger within the same sequence window.</div></div></div>
+        <div class="suppression-item"><div class="suppression-num">4</div><div class="suppression-content"><div class="suppression-title">Upsell Minimum Threshold</div><div class="suppression-body">Do not fire UPSELL until minimum 3 engagements logged and 7 days since first session.</div></div></div>
+        <div class="suppression-item"><div class="suppression-num">5</div><div class="suppression-content"><div class="suppression-title">Cross-Channel Deduplication</div><div class="suppression-body">If intent has fired on one channel, do not fire same intent + trigger on another channel within the deduplication window.</div></div></div>
+        <div class="suppression-item"><div class="suppression-num">6</div><div class="suppression-content"><div class="suppression-title">Inactivity Re-Entry Reset</div><div class="suppression-body">If user re-engages after inactivity, reset sequence entirely. Reclassify from T+0.</div></div></div>
+        <div class="suppression-item"><div class="suppression-num">7</div><div class="suppression-content"><div class="suppression-title">Opt-Down Respect</div><div class="suppression-body">If user has opted down from a channel, suppress all non-transactional messages. Never attempt to re-opt via a message on the opted-down channel.</div></div></div>
+      </div>
+
+      <h2>Worked Example — Rajeev</h2>
+      <div class="code-block"><span class="cm">// Rajeev views PDP in Saket. Drops off without contacting.</span>
+
+<span class="hl">T+0</span>
+Trigger: PDP drop-off
+Intent: <span class="kw">ASSISTIVE</span>
+Channel: Push (primary)
+Message: <span class="st">"Need help comparing the 2 properties you viewed in Saket today?"</span>
+<span class="nu">Sent ✓</span>
+
+<span class="hl">T+1hr</span>
+Promotional campaign fires for Saket area.
+<span class="dim">FAIL — Rule 1: Assistive sent 1hr ago. Promotional suppressed. ✗</span>
+
+<span class="hl">T+4hrs</span>
+Intent: <span class="kw">REMINDER</span>
+Channel: WhatsApp (primary for Reminder)
+Message: <span class="st">"Still deciding on the Saket flat? Owner is active and responding fast."</span>
+<span class="nu">Sent ✓</span>
+
+<span class="hl">T+24hrs</span>
+Intent: <span class="kw">PROMOTIONAL</span> (delayed — sequence correct)
+Channel: Push
+Message: <span class="st">"3 similar flats in the same area — in case you're comparing options."</span>
+<span class="nu">Sent ✓</span>
+
+<span class="cm">// Result: 3 messages · 24 hours · each earned its send</span>
+<span class="cm">// Before: 4 messages · 6 hours · 0 relevant</span></div>
+    </div>
+  </div>
+
+  <!-- ══ CHANNELS PAGE ══ -->
+  <div class="page" id="page-channels">
+    <div class="page-header">
+      <div class="page-eyebrow">Layer 4 · Orchestration</div>
+      <div class="page-title">channels.md</div>
+      <div class="page-desc">Channel trust hierarchy, primary/fallback/suppressed logic per intent type, and the trigger-to-channel matrix. The default state is silence.</div>
+      <div class="page-meta">
+        <span class="meta-chip">v1.0 — 2025</span>
+        <span class="meta-chip">Read after frequency is confirmed</span>
+      </div>
+    </div>
+    <div class="page-body">
+
+      <div class="principle-box">
+        <div class="principle-box-label">Rule Zero — The Silence Principle</div>
+        <div class="principle-box-text">No channel fires unless intent is classified, frequency is clear, and this file explicitly permits the channel for this intent. A channel does not fire because it is available. It fires because there is a documented reason.</div>
+      </div>
+
+      <h2>Channel Trust Hierarchy</h2>
+      <table class="channel-table">
+        <table style="width:100%; border-collapse:collapse; font-size:12px; margin:12px 0 24px;">
+          <tr>
+            <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px; border-radius:6px 0 0 0;">Rank</th>
+            <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px;">Channel</th>
+            <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px;">Trust Level</th>
+            <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px;">CTR</th>
+            <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px; border-radius:0 6px 0 0;">Key Note</th>
+          </tr>
+          <tr><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; color:#7627C2;">1</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-weight:600;">WhatsApp</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; color:#16A34A; font-size:12px;">Highest</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7627C2;">~1.2%</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; color:#555; font-size:12px;">Blocks are permanent. Treat as permission, not entitlement.</td></tr>
+          <tr><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; color:#7627C2;">2</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-weight:600;">SMS</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; color:#16A34A; font-size:12px;">High</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7627C2;">~1.2%</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; color:#555; font-size:12px;">DLT compliance required. Universal delivery.</td></tr>
+          <tr><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; color:#7627C2;">3</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-weight:600;">In-App</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; color:#D97706; font-size:12px;">Medium-High</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#888;">Context</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; color:#555; font-size:12px;">Session-bound only. Max 1 per session.</td></tr>
+          <tr><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; color:#7627C2;">4</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-weight:600;">Email</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; color:#D97706; font-size:12px;">Medium</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#888;">Variable</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; color:#555; font-size:12px;">Considered channel. Right for upsell and detailed content.</td></tr>
+          <tr><td style="padding:10px 12px; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; color:#888;">5</td><td style="padding:10px 12px; font-weight:600; color:#888;">Push</td><td style="padding:10px 12px; color:#DC2626; font-size:12px;">Lowest converting</td><td style="padding:10px 12px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#888;">Weak</td><td style="padding:10px 12px; color:#555; font-size:12px;">Ephemeral. Most overused. Not the default for everything.</td></tr>
+        </table>
+      </table>
+
+      <h2>Precedence Per Intent Type</h2>
+      <table style="width:100%; border-collapse:collapse; font-size:12px; margin:12px 0 24px;">
+        <tr>
+          <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px; border-radius:6px 0 0 6px;">Intent</th>
+          <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px;">Primary</th>
+          <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px;">Fallback</th>
+          <th style="padding:8px 12px; background:#111; color:white; font-family:'IBM Plex Mono',monospace; font-size:11px; border-radius:0 6px 6px 0;">Suppressed</th>
+        </tr>
+        <tr><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px;">Assistive</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge primary">In-App</span> <span class="badge primary">Push</span></td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge fallback">WhatsApp</span></td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge suppressed">Email</span> <span class="badge suppressed">SMS</span></td></tr>
+        <tr><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px;">Reminder</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge primary">Push</span></td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge fallback">WhatsApp</span></td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge suppressed">In-App</span> <span class="badge suppressed">Email</span> <span class="badge suppressed">SMS</span></td></tr>
+        <tr><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px;">Transactional</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge primary">WhatsApp</span></td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge fallback">SMS</span> <span class="badge fallback">Email</span></td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge suppressed">Push</span> <span class="badge suppressed">In-App</span></td></tr>
+        <tr><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px;">Promotional</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge primary">Push</span></td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge fallback">Email</span></td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge suppressed">WhatsApp</span> <span class="badge suppressed">SMS</span> <span class="badge suppressed">In-App</span></td></tr>
+        <tr><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px;">Upsell</td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge primary">Email</span></td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge fallback">WhatsApp</span></td><td style="padding:10px 12px; border-bottom:1px solid #E5E5E5;"><span class="badge suppressed">Push</span> <span class="badge suppressed">SMS</span> <span class="badge suppressed">In-App</span></td></tr>
+        <tr><td style="padding:10px 12px; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px;">Support</td><td style="padding:10px 12px;"><span class="badge primary">WhatsApp</span></td><td style="padding:10px 12px;"><span class="badge fallback">Email</span></td><td style="padding:10px 12px;"><span class="badge suppressed">Push</span> <span class="badge suppressed">SMS</span> <span class="badge suppressed">In-App</span></td></tr>
+      </table>
+
+      <h2>Trigger-to-Channel Matrix</h2>
+      <div class="code-block"><span class="dim">                    WA     SMS   IN-APP  EMAIL  PUSH</span>
+SRP drop-off        <span class="red">✗</span>      <span class="red">✗</span>     <span class="red">✗</span>       <span class="nu">↓</span>      <span class="green">✓</span>
+PDP drop-off 0-4h   <span class="nu">↓</span>      <span class="red">✗</span>     <span class="green">✓</span>       <span class="red">✗</span>      <span class="nu">↓</span>
+PDP drop-off 4-24h  <span class="nu">↓</span>      <span class="red">✗</span>     <span class="red">✗</span>       <span class="red">✗</span>      <span class="green">✓</span>
+PDP drop-off 24h+   <span class="red">✗</span>      <span class="red">✗</span>     <span class="red">✗</span>       <span class="nu">↓</span>      <span class="green">✓</span>
+Shortlist 0-4h      <span class="nu">↓</span>      <span class="red">✗</span>     <span class="green">✓</span>       <span class="red">✗</span>      <span class="nu">↓</span>
+CRF submitted       <span class="green">✓</span>      <span class="nu">↓</span>     <span class="red">✗</span>       <span class="nu">↓</span>      <span class="red">✗</span>
+Owner responded     <span class="green">✓</span>      <span class="nu">↓</span>     <span class="red">✗</span>       <span class="red">✗</span>      <span class="red">✗</span>
+Price drop (saved)  <span class="green">✓</span>      <span class="red">✗</span>     <span class="red">✗</span>       <span class="red">✗</span>      <span class="nu">↓</span>
+Support event       <span class="green">✓</span>      <span class="red">✗</span>     <span class="red">✗</span>       <span class="nu">↓</span>      <span class="red">✗</span>
+
+<span class="dim">✓ Primary  ↓ Fallback  ✗ Suppressed</span></div>
+    </div>
+  </div>
+
+  <!-- ══ EXAMPLES PAGE ══ -->
+  <div class="page" id="page-examples">
+    <div class="page-header">
+      <div class="page-eyebrow">Reference Copy</div>
+      <div class="page-title">examples.md</div>
+      <div class="page-desc">Governed copy examples by trigger and channel. These are draft examples produced during system design — to be validated and expanded with live performance data after Phase 1 implementation.</div>
+      <div class="page-meta">
+        <span class="meta-chip">Draft — pending live validation</span>
+        <span class="meta-chip">Buyer side only</span>
+      </div>
+    </div>
+    <div class="page-body">
+
+      <div class="rule-card amber">
+        <div class="rule-card-title">Status Note</div>
+        <div class="rule-card-body">These examples were generated using the governance framework during system design. They follow all rules in SKILL.md, intent.md, tone.md, frequency.md, and channels.md. They have not yet been tested against live user behaviour data. After Phase 1 implementation, this file will be populated with approved, performance-validated copy.</div>
+      </div>
+
+      <h2>PDP Drop-Off — Assistive (T+0)</h2>
+      <p>Trigger: User viewed a property detail page, did not save or contact. Time elapsed: immediate. Intent: ASSISTIVE.</p>
+
+      <div class="code-block"><span class="hl">GOAL:</span>         Assistive → Push towards comparison or re-engagement → CRF opens
+<span class="hl">CHANNEL:</span>      Push
+<span class="hl">USER TYPE:</span>    Buyer
+<span class="hl">TRIGGER:</span>      PDP drop-off (T+0)
+<span class="hl">INTENT:</span>       ASSISTIVE
+<span class="hl">GOVERNANCE:</span>   No flags. Push is primary for Assistive at T+0.
+
+──────────────────────────────────────
+<span class="kw">VARIANT A</span>
+Title:  <span class="st">Still thinking about the {{locality}} listing?</span>
+Body:   <span class="st">Owner responded to enquiries since you viewed it.</span>
+CTA:    <span class="st">Contact owner</span>
+
+──────────────────────────────────────
+<span class="kw">VARIANT B</span>
+Title:  <span class="st">Need help comparing the 2 properties you viewed in {{locality}}?</span>
+Body:   <span class="st">Here's a quick side-by-side.</span>
+CTA:    <span class="st">Compare listings</span>
+
+──────────────────────────────────────
+<span class="nu">TOKENS:</span>  {{locality}} — required minimum. Fallback: flag if unavailable.
+<span class="nu">NOTES:</span>   No aspiration. No promotional language. References specific action.</div>
+
+      <h2>PDP Drop-Off — Reminder (T+4hrs)</h2>
+      <p>Trigger: PDP drop-off, 4 hours elapsed, no response to Assistive. Intent: REMINDER. Channel shifts to WhatsApp (primary for Reminder).</p>
+
+      <div class="code-block"><span class="hl">GOAL:</span>         Reminder → Re-surface specific listing → Owner contact
+<span class="hl">CHANNEL:</span>      WhatsApp
+<span class="hl">USER TYPE:</span>    Buyer
+<span class="hl">TRIGGER:</span>      PDP drop-off + 4hrs no response
+<span class="hl">INTENT:</span>       REMINDER
+<span class="hl">GOVERNANCE:</span>   Assistive confirmed fired at T+0. Deduplication window (2hrs) cleared.
+               WhatsApp is primary for Reminder. No frequency cap conflicts.
+
+──────────────────────────────────────
+<span class="kw">VARIANT A</span>
+<span class="st">Hi {{first_name}} 👋, the {{bhk}} in {{locality}} you were looking at —
+owner is active and responding fast. Still interested?
+Contact owner → [link]</span>
+
+──────────────────────────────────────
+<span class="kw">VARIANT B</span>
+<span class="st">Hi {{first_name}} 👋, still deciding on the {{locality}} listing?
+It's still available. Owner has responded to 2 enquiries today.
+See listing → [link]</span>
+
+──────────────────────────────────────
+<span class="nu">TOKENS:</span>  {{first_name}}, {{bhk}}, {{locality}}. If {{bhk}} unavailable → {{locality}} alone.
+<span class="nu">NOTES:</span>   Patient tone. No guilt. No "you haven't responded."
+          References the specific action. One CTA only (WhatsApp rule).</div>
+
+      <h2>PDP Drop-Off — Promotional (T+24hrs)</h2>
+      <p>Trigger: PDP drop-off, 24 hours elapsed, no response to Assistive or Reminder. Intent: PROMOTIONAL — delayed for high-intent user. Framed as related inventory, not generic discovery.</p>
+
+      <div class="code-block"><span class="hl">GOAL:</span>         Promotional (delayed) → Re-engage via related inventory → SRP click
+<span class="hl">CHANNEL:</span>      Push
+<span class="hl">USER TYPE:</span>    Buyer
+<span class="hl">TRIGGER:</span>      PDP drop-off + 24hrs no response
+<span class="hl">INTENT:</span>       PROMOTIONAL (high-intent user, delayed)
+<span class="hl">GOVERNANCE:</span>   Assistive T+0 ✓ · Reminder T+4hrs ✓ · Promotional suppression cleared ✓
+               Framed as "similar options" not generic. Aspiration: none.
+
+──────────────────────────────────────
+<span class="kw">VARIANT A</span>
+Title:  <span class="st">3 similar flats in the same area</span>
+Body:   <span class="st">In case you're comparing options near {{locality}}.</span>
+CTA:    <span class="st">See similar</span>
+
+──────────────────────────────────────
+<span class="kw">VARIANT B</span>
+Title:  <span class="st">New listings near {{locality}} since you last looked</span>
+Body:   <span class="st">2 verified options — similar size, similar price.</span>
+CTA:    <span class="st">See listings</span>
+
+──────────────────────────────────────
+<span class="nu">TOKENS:</span>  {{locality}} — required minimum.
+<span class="nu">NOTES:</span>   Promotional for high-intent = contextual, not generic.
+          "Similar options" framing, not "explore deals."
+          No aspiration — user was evaluating, not discovering.</div>
+
+      <h2>CRF Submitted — Transactional</h2>
+      <p>Trigger: User completed and submitted a contact request form. Intent: TRANSACTIONAL. Immediate. No persuasion.</p>
+
+      <div class="code-block"><span class="hl">GOAL:</span>         Transactional → Confirm CRF submission → Build trust
+<span class="hl">CHANNEL:</span>      WhatsApp (primary for Transactional)
+<span class="hl">USER TYPE:</span>    Buyer
+<span class="hl">TRIGGER:</span>      CRF submitted
+<span class="hl">INTENT:</span>       TRANSACTIONAL
+<span class="hl">GOVERNANCE:</span>   No flags. WhatsApp is primary. No upsell or promotional content.
+
+──────────────────────────────────────
+<span class="kw">VARIANT A</span>
+<span class="st">Your enquiry was sent to the owner of the {{bhk}} in {{locality}}.
+They typically respond within 2 hours.</span>
+
+──────────────────────────────────────
+<span class="nu">TOKENS:</span>  {{bhk}}, {{locality}}. No salutation — transactional messages are direct.
+<span class="nu">NOTES:</span>   Factual only. No marketing language. No upsell.
+          No emoji — transactional register.
+          Single message. No second CTA.</div>
+
+      <h2>Price Drop on Shortlisted Property — Assistive</h2>
+      <p>Trigger: Price has dropped on a property the user has saved or shortlisted. Intent: ASSISTIVE — this is helping the user with a decision already started.</p>
+
+      <div class="code-block"><span class="hl">GOAL:</span>         Assistive → Surface relevant price change → Re-engagement
+<span class="hl">CHANNEL:</span>      WhatsApp (primary — high trust, personalised moment)
+<span class="hl">USER TYPE:</span>    Buyer
+<span class="hl">TRIGGER:</span>      Price drop on shortlisted / saved property
+<span class="hl">INTENT:</span>       ASSISTIVE
+<span class="hl">GOVERNANCE:</span>   No flags. Assistive — not promotional despite price angle.
+               Price drop on a saved property = helping decision in progress.
+
+──────────────────────────────────────
+<span class="kw">VARIANT A</span>
+<span class="st">Hi {{first_name}} 👋, the {{bhk}} in {{locality}} you saved —
+price just dropped by ₹{{drop_amount}}. Thought you'd want to know.
+See listing → [link]</span>
+
+──────────────────────────────────────
+<span class="kw">VARIANT B</span>
+<span class="st">Hi {{first_name}} 👋, good news on the {{locality}} property you saved.
+Price has come down to ₹{{new_price}}.
+Owner is still active.
+See the listing → [link]</span>
+
+──────────────────────────────────────
+<span class="nu">TOKENS:</span>  {{first_name}}, {{bhk}}, {{locality}}, {{drop_amount}} or {{new_price}}.
+          Use {{drop_amount}} if ≥ ₹1L — more impactful. Else use {{new_price}}.
+<span class="nu">NOTES:</span>   One CTA only. Warm but direct. No urgency language ("act now").
+          Feels like a useful alert from a helpful contact — not a campaign.</div>
+
+      <h2>SRP Drop-Off — Promotional (Immediate)</h2>
+      <p>Trigger: User browsed search results only, did not click through to any property. Intent: PROMOTIONAL — immediate, user is in early exploration, not evaluating.</p>
+
+      <div class="code-block"><span class="hl">GOAL:</span>         Promotional → Re-surface relevant inventory → SRP re-engagement
+<span class="hl">CHANNEL:</span>      Push (primary for Promotional on low-intent user)
+<span class="hl">USER TYPE:</span>    Buyer
+<span class="hl">TRIGGER:</span>      SRP drop-off (no PDP click)
+<span class="hl">INTENT:</span>       PROMOTIONAL (immediate — low-intent user)
+<span class="hl">GOVERNANCE:</span>   No Assistive fired (user has no specific property action).
+               Push appropriate — low-trust channel for low-stakes message.
+               WhatsApp suppressed for promotional on SRP drop-off.
+
+──────────────────────────────────────
+<span class="kw">VARIANT A</span>
+Title:  <span class="st">6 verified {{bhk}}s in {{locality}} — from ₹{{price_range}}</span>
+Body:   <span class="st">Ready to move, no brokerage.</span>
+CTA:    <span class="st">See listings</span>
+
+──────────────────────────────────────
+<span class="kw">VARIANT B</span>
+Title:  <span class="st">New listings in the areas you searched</span>
+Body:   <span class="st">{{locality}} · {{locality_2}} · verified options added today.</span>
+CTA:    <span class="st">See what's new</span>
+
+──────────────────────────────────────
+<span class="nu">TOKENS:</span>  {{bhk}}, {{locality}}, {{price_range}} for Variant A.
+          {{locality}}, {{locality_2}} for Variant B (last 2 searched areas).
+<span class="nu">NOTES:</span>   Specific — micro-market and BHK type minimum.
+          No aspiration. No generic openers.
+          "6 verified" is grounded. "Thousands of homes" is not.</div>
+
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+const layout = document.getElementById('layout');
+const toggle = document.getElementById('sidebarToggle');
+const overlay = document.getElementById('sidebarOverlay');
+const isMobile = () => window.innerWidth <= 768;
+
+// Toggle sidebar
+toggle.addEventListener('click', () => {
+  if (isMobile()) {
+    layout.classList.toggle('sidebar-open');
+    overlay.classList.toggle('active');
+  } else {
+    layout.classList.toggle('sidebar-collapsed');
+    localStorage.setItem('sidebarCollapsed', layout.classList.contains('sidebar-collapsed'));
+  }
+});
+
+// Close on overlay click (mobile)
+overlay.addEventListener('click', () => {
+  layout.classList.remove('sidebar-open');
+  overlay.classList.remove('active');
+});
+
+// Restore desktop state
+if (!isMobile() && localStorage.getItem('sidebarCollapsed') === 'true') {
+  layout.classList.add('sidebar-collapsed');
+}
+
+// Close mobile sidebar on nav click
+function show(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelector(`[onclick="show('${page}')"]`).classList.add('active');
+  document.querySelector('.main').scrollTop = 0;
+  // Close mobile sidebar after navigation
+  if (isMobile()) {
+    layout.classList.remove('sidebar-open');
+    overlay.classList.remove('active');
+  }
+}
+
+// Handle resize
+window.addEventListener('resize', () => {
+  if (!isMobile()) {
+    layout.classList.remove('sidebar-open');
+    overlay.classList.remove('active');
+  }
+});
+</script>
+</body>
+</html>
